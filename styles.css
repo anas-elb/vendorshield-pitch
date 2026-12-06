@@ -63,6 +63,10 @@ html,body{height:100%;overflow:hidden;background:#03060c;color:var(--ink);font-f
 .t-team{margin-top:72px;padding-left:28px;border-left:4px solid var(--blue)}
 .t-lbl{font:600 20px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#64748B}
 .t-tname{margin-top:6px;font:800 64px/1 var(--head);letter-spacing:-.03em}
+.t-members{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin-top:18px;font-size:24px;color:var(--mute)}
+.t-members li{display:flex;align-items:center;gap:10px}
+.t-members li+li::before{content:"";width:5px;height:5px;border-radius:50%;background:#475569;margin:0 8px 0 18px}
+.t-cap{font:600 15px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#93C5FD;padding:3px 10px;border-radius:999px;border:1px solid rgba(59,130,246,.45);background:rgba(59,130,246,.1)}
 .t-visual{position:absolute;left:1500px;top:540px;width:0;height:0}
 .t-ring{position:absolute;left:0;top:0;border-radius:50%;border:1px solid rgba(96,165,250,.22);transform:translate(-50%,-50%)}
 .t-ring.r1{width:420px;height:420px;border-color:rgba(96,165,250,.35)}
