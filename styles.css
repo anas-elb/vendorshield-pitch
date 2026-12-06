@@ -46,8 +46,10 @@ html,body{height:100%;overflow:hidden;background:#03060c;color:var(--ink);font-f
 .stage[data-i="0"] .chrome .mini,.stage[data-i="7"] .chrome .mini{opacity:0}
 .chrome .mini{transition:opacity .5s}
 
-.controls{position:fixed;right:20px;bottom:20px;display:flex;gap:8px;z-index:50;opacity:0;transition:opacity .4s}
-body.mouse .controls{opacity:1}
+/* invisible hover zone in the bottom-right corner: buttons show only while the pointer is inside it */
+.controls{position:fixed;right:0;bottom:0;padding:28px 20px 20px 36px;display:flex;gap:8px;z-index:50}
+.controls button{opacity:0;transition:opacity .25s}
+.controls:hover button,.controls:has(:focus-visible) button{opacity:1}
 .controls button{width:44px;height:44px;border-radius:10px;border:1px solid #26344d;background:rgba(16,24,39,.85);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:20px;backdrop-filter:blur(8px)}
 .controls button:hover{border-color:var(--blue)}
 .controls button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -146,9 +148,14 @@ body.mouse .controls{opacity:1}
 .track{position:absolute;left:120px;right:120px;top:800px;height:80px}
 .track .line{position:absolute;left:0;right:0;top:39px;height:2px;background:linear-gradient(90deg,var(--line),rgba(239,68,68,.7))}
 .track .tick{position:absolute;top:30px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--bg);border:3px solid #334155}
-.token{position:absolute;left:0;top:16px;display:flex;gap:8px;align-items:center;padding:8px 16px;border-radius:999px;background:var(--red);color:#fff;font:700 22px var(--body);box-shadow:0 0 30px rgba(239,68,68,.6);transform:translateX(-50%);white-space:nowrap}
-.slide.active .token{animation:travel 5.5s var(--ease) 1.2s infinite}
-@keyframes travel{0%{left:0;opacity:0}6%{opacity:1}22%,30%{left:15.5%}48%,56%{left:50%}74%,82%{left:84.5%}96%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+.token{position:absolute;left:0;top:16px;display:flex;gap:8px;align-items:center;padding:8px 16px;border-radius:999px;background:var(--red);color:#fff;font:700 22px var(--body);box-shadow:0 0 30px rgba(239,68,68,.6);transform:translateX(-50%);white-space:nowrap;transition:left .9s var(--ease)}
+/* the payment advances one checkpoint per click (next / previous), driven by data-step in script.js */
+.track[data-step="1"] .token{left:15.5%}.track[data-step="2"] .token{left:50%}.track[data-step="3"] .token{left:84.5%}.track[data-step="4"] .token{left:100%}
+.track .tick{transition:border-color .4s,background .4s}
+.track .tick.hit{border-color:var(--red);background:#3a1218}
+.gate{transition:transform .5s var(--ease),box-shadow .5s,border-color .5s}
+.gate.here{transform:translateY(-8px);border-color:#3B4C69;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.gate.miss.here{border-color:var(--red);box-shadow:0 24px 60px rgba(239,68,68,.22)}
 .end{position:absolute;right:0;top:66px;display:flex;align-items:center;gap:8px;color:var(--red);font:700 22px var(--body)}
 .s3-fine{left:120px;bottom:74px}
 
@@ -310,15 +317,14 @@ body.mouse .controls{opacity:1}
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){
   .slide,.slide.active{transition:opacity .2s}
-  .slide.active .rv,.slide.active .waffle i.on,.slide.active .token,.slide.active .fl,.slide.active .sme,.slide.active .net-svg .ln,
+  .slide.active .rv,.slide.active .waffle i.on,.slide.active .fl,.slide.active .sme,.slide.active .net-svg .ln,
   .slide.active .sh-line,.slide.active .sh-fill,.slide.active .sh-check,.slide.active .sweep,.slide.active .range-track .band,.dot-live,.slide.active .iban-alert{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
-  .slide.active .token{animation:none!important;left:84.5%}
+  .token,.gate{transition:none!important}
   .pulse,.flowdot{display:none}
 }
 
 /* ?static — every animation at its end state (screenshots, PDF export, rehearsal) */
 .static *,.static *::before,.static *::after{animation-delay:0s!important;animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}
-.static .slide.active .token{animation:none!important;left:84.5%}
 .static .pulse,.static .flowdot{display:none}
 .cmp-iban{margin-top:16px;border-radius:12px;border:1px solid var(--line);overflow:hidden}
 .cmp-iban p{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;font:500 19px var(--mono)}

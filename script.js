@@ -60,10 +60,27 @@
   };
 
   /* ---------- navigation ---------- */
+  /* slide 3: the €48,000 payment moves one checkpoint per click instead of looping.
+     Steps: 0 start, 1-3 the three checkpoints, 4 the fraudulent account. */
+  const s3 = stage.querySelector('.s3');
+  const track = s3.querySelector('.track');
+  const gates = [...s3.querySelectorAll('.gate')];
+  const ticks = [...track.querySelectorAll('.tick')];
+  const STEPS = 4;
+  let step = 0;
+  const setStep = k => {
+    step = k;
+    track.dataset.step = k;
+    gates.forEach((g, j) => g.classList.toggle('here', j === k - 1));
+    ticks.forEach((t, j) => t.classList.toggle('hit', j < k));
+  };
+
   let i = -1;
   const go = n => {
     n = Math.max(0, Math.min(N - 1, n));
     if (n === i) return;
+    // entering slide 3 forwards starts the payment at the beginning; coming back from slide 4 shows it arrived
+    if (slides[n] === s3) setStep(STATIC || n < i ? STEPS : 0);
     slides.forEach((s, k) => {
       s.classList.toggle('active', k === n);
       s.setAttribute('aria-hidden', k === n ? 'false' : 'true');
@@ -77,10 +94,19 @@
     slides[n].querySelectorAll('svg').forEach(s => s.setCurrentTime && s.setCurrentTime(0));
     if (location.hash !== `#slide-${n + 1}`) history.replaceState(null, '', `#slide-${n + 1}`);
   };
-  const next = () => go(i + 1), prev = () => go(i - 1);
+  const next = () => {
+    if (slides[i] === s3 && step < STEPS) return setStep(step + 1);
+    go(i + 1);
+  };
+  const prev = () => {
+    if (slides[i] === s3 && step > 0) return setStep(step - 1);
+    go(i - 1);
+  };
 
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    // a focused control button handles its own Enter/Space: don't advance twice
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('button')) return;
     switch (e.key) {
       case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter':
         e.preventDefault(); next(); break;
@@ -101,9 +127,14 @@
       else document.documentElement.requestFullscreen?.().catch(() => {});
     } catch (_) { /* fullscreen refused: ignore */ }
   };
-  document.getElementById('fs').addEventListener('click', toggleFs);
-  document.getElementById('prev').addEventListener('click', prev);
-  document.getElementById('next').addEventListener('click', next);
+  // blur after a mouse click so the buttons can hide again and Space doesn't re-press them
+  const onClick = (id, fn) => document.getElementById(id).addEventListener('click', e => {
+    fn();
+    if (e.detail) e.currentTarget.blur();
+  });
+  onClick('fs', toggleFs);
+  onClick('prev', prev);
+  onClick('next', next);
 
   /* touch swipe */
   let tx = null;
@@ -113,14 +144,6 @@
     const dx = e.changedTouches[0].clientX - tx;
     if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
     tx = null;
-  });
-
-  /* show on-screen controls only while the mouse moves */
-  let idle;
-  document.addEventListener('mousemove', () => {
-    document.body.classList.add('mouse');
-    clearTimeout(idle);
-    idle = setTimeout(() => document.body.classList.remove('mouse'), 2200);
   });
 
   /* prevent any accidental scroll */

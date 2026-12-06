@@ -22,8 +22,10 @@ Fonts (Inter, Manrope, Geist Mono) load from Google Fonts. If the venue is offli
 | Previous slide | ← ↑ Backspace PageUp, or swipe right |
 | First / last | Home / End |
 | Jump to a slide | 1 – 8 |
-| Full screen | F (or the button bottom-right, visible when the mouse moves) |
+| Full screen | F (or the button bottom-right) |
 
+- **Slide 3 advances in steps.** Each "next" moves the €48,000 payment one checkpoint (start → email filter → bank check → manual verification → fraudulent account). Only the following "next" goes to slide 4. "Previous" moves it back. Coming back from slide 4 shows the payment already arrived.
+- The ‹ › and full-screen buttons are hidden. They appear only while the mouse is in the bottom-right corner, so the projected slides stay clean.
 - The deck is a fixed 1920×1080 (16:9) stage scaled to fit any screen, so projector resolution doesn't change the layout.
 - Each slide's animations restart when you arrive on it.
 - Deep links: `index.html#slide-4` opens slide 4.
