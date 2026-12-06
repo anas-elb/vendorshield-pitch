@@ -18,12 +18,12 @@
   window.addEventListener('resize', fit);
   fit();
 
-  /* ---------- slide 2: waffle of 100 squares, 85 lit ---------- */
+  /* ---------- slide 3: waffle of 100 squares, 60 lit (60% of PME, Allianz Trade 2026) ---------- */
   const waffle = document.getElementById('waffle');
   waffle.innerHTML = Array.from({ length: 100 }, (_, k) =>
-    `<i class="${k < 85 ? 'on' : ''}" style="--k:${k}"></i>`).join('');
+    `<i class="${k < 60 ? 'on' : ''}" style="--k:${k}"></i>`).join('');
 
-  /* ---------- slide 7: accounting firm → 20 PME clients ---------- */
+  /* ---------- slide 8: accounting firm → 20 PME clients ---------- */
   const net = document.getElementById('net');
   const svg = document.getElementById('netSvg');
   const cx = 550, cy = 390, rx = 480, ry = 310, COUNT = 20;
@@ -42,25 +42,8 @@
   svg.innerHTML = lines;
   net.insertAdjacentHTML('beforeend', nodes);
 
-  /* ---------- slide 4: risk score count-up ---------- */
-  const score = document.getElementById('score');
-  let raf = 0;
-  const countUp = () => {
-    cancelAnimationFrame(raf);
-    if (STATIC) { score.textContent = '92'; return; }
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t0 = performance.now() + (reduce ? 0 : 600), dur = reduce ? 1 : 1600;
-    const tick = now => {
-      const p = Math.min(1, Math.max(0, (now - t0) / dur));
-      score.textContent = Math.round(92 * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    score.textContent = '0';
-    raf = requestAnimationFrame(tick);
-  };
-
   /* ---------- navigation ---------- */
-  /* slide 3: the €48,000 payment moves one checkpoint per click instead of looping.
+  /* slide 4: the €48,000 payment moves one checkpoint per click instead of looping.
      Steps: 0 start, 1-3 the three checkpoints, 4 the fraudulent account. */
   const s3 = stage.querySelector('.s3');
   const track = s3.querySelector('.track');
@@ -89,7 +72,6 @@
     stage.dataset.i = n;
     bar.style.width = `${((n + 1) / N) * 100}%`;
     cur.textContent = pad(n + 1);
-    if (slides[n].classList.contains('s4')) countUp();
     // restart SMIL animations (pulses) so they appear in sync with the slide
     slides[n].querySelectorAll('svg').forEach(s => s.setCurrentTime && s.setCurrentTime(0));
     if (location.hash !== `#slide-${n + 1}`) history.replaceState(null, '', `#slide-${n + 1}`);

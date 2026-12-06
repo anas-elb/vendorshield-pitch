@@ -38,9 +38,12 @@ Slide 1 is the title slide (VendorShield, presented by Trio Infernal). The pitch
 
 These are flagged on the slides themselves, on purpose:
 
-1. **Slide 3 statistics (85 %, €50K–€70K).** They come from the pitch notes and are marked **"Figure to validate"**. Find the primary source (for example a published French corporate-fraud barometer), then replace the tags and the footnote with the exact citation and year. If you can't verify a figure, keep the tag or remove the figure.
+1. **Slide 3 statistics.** Source: Allianz Trade × Odoxa, *Baromètre Fraude 2026*, published 16 June 2026 (https://www.allianz-trade.fr/actualites/etude-fraude-2026.html), cited on the slide. Say them exactly as written:
+   - **60%** applies to **PME only** ("60 % des PME … ont subi au moins une tentative de fraude l'an dernier"). The same sentence gives 85% for ETI and large companies. Don't apply 60% to all companies.
+   - **42%**: "Parmi les fraudes externes les plus fréquentes, la fraude au faux fournisseur (42 %) …". It is the most frequent external fraud among the surveyed companies that faced an attempted fraud. It is **not** "42% of all companies", and the page doesn't present it as a share of fraud cases.
+   - **41%** of companies call back the supplier or customer when bank details change.
 2. **Slide 2 scenario.** Atelier Moreau SAS, Claire, and both IBANs are fictional. The footnote says so.
-3. **Slide 5 dashboard.** This is a mock-up labelled "Demo scenario". If you have real product screenshots, swap them in. Keep the label for anything the app doesn't do yet.
+3. **Slide 5 dashboard.** This is a mock-up labelled "Demo scenario". It shows a HIGH RISK level, not a numeric score, because no documented scoring output backs a number. It recommends verification and never claims to block a transfer. If you have real product screenshots, swap them in. Keep the label for anything the app doesn't do yet.
 4. **Slide 7.** Trustpair and Sis ID are named only as examples of enterprise-oriented players. The footnote says this is not a feature audit.
 5. **Slide 8.** No prices, client counts or partnerships are stated. The footnote marks the model as a hypothesis.
 
