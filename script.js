@@ -116,7 +116,7 @@
       case 'End': e.preventDefault(); go(N - 1); break;
       case 'f': case 'F': toggleFs(); break;
       default:
-        if (/^[1-8]$/.test(e.key)) go(+e.key - 1);
+        if (/^[1-9]$/.test(e.key)) go(+e.key - 1);
     }
   });
 
